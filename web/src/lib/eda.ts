@@ -1,35 +1,13 @@
-/**
- * Shape of public/data/eda.json, written by scripts/export_web_data.py.
- * Everything here is precomputed at build time from the training CSV.
- */
-
-import type { BoxStats } from "@/components/charts/BoxPlot";
-import type { HistogramData, KdePoint } from "@/components/charts/Histogram";
-import type { ScatterPanel } from "@/components/charts/ScatterPlot";
-
-export interface EdaSummary {
-  nRows: number;
-  nCols: number;
-  nNumeric: number;
-  nMissing: number;
-  targetMean: number;
-  targetStd: number;
-  targetMin: number;
-  targetMax: number;
-}
+/** Bentuk public/data/eda.json (ditulis scripts/export_web_data.py). */
 
 export interface EdaData {
-  target: string;
-  summary: EdaSummary;
-  targetDistribution: { hist: HistogramData; kde: KdePoint[]; box: BoxStats };
+  summary: { nRows: number; nCols: number; nMissing: number; targetMean: number };
+  targetDistribution: { hist: { counts: number[]; edges: number[] } };
   bands: { label: string; count: number; pct: number }[];
-  preview: { columns: string[]; rows: (string | number | null)[][] };
-  describe: { columns: string[]; rows: { name: string; values: number[] }[] };
-  numericDistributions: { name: string; hist: HistogramData }[];
-  correlation: { columns: string[]; matrix: number[][] };
+  /** Nilai mutlak korelasi. Tanda (+/−) ada di `correlation.matrix`. */
   featureTargetCorrelation: { name: string; value: number }[];
-  scatter: ScatterPanel[];
-  categorical: { name: string; groups: (BoxStats & { label: string })[] }[];
+  /** Matriks korelasi Pearson lengkap, bertanda. Baris/kolom mengikuti `columns`. */
+  correlation: { columns: string[]; matrix: number[][] };
   featureImportance: { name: string; value: number }[];
-  missing: { name: string; count: number; pct: number }[];
+  categorical: { name: string; groups: { label: string; median: number; n: number }[] }[];
 }
