@@ -2,6 +2,10 @@
 
 # GradeOwl – Student Final Score Prediction
 
+**Coba web-nya:** https://gradeowl-id.vercel.app
+
+UI/UX versi baru (maskot Kopi, 7 halaman, bahasa Indonesia) dibuat oleh Kevin Aditya Pratama. Model, data, dan analisis adalah karya tim.
+
 ## 📖 Overview
 
 GradeOwl is a web-based application developed using Streamlit to predict students' final scores based on academic performance and study habits. The application also provides personalized recommendations to help students improve their academic outcomes.
